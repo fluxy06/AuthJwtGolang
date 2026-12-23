@@ -6,13 +6,22 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 
 	_ "github.com/lib/pq"
 )
 
 func main() {
 	// Подключение к базе данных
-	db, err := sql.Open("postgres", "postgres://postgres:REDACTED_PASSWORD@localhost:5432/users?sslmode=disable")
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		log.Fatal("DATABASE_URL must be set")
+	}
+	jwtSecret := os.Getenv("JWT_SECRET")
+	if len(jwtSecret) < 32 {
+		log.Fatal("JWT_SECRET must be set to at least 32 characters")
+	}
+	db, err := sql.Open("postgres", dsn)
 	if err != nil {
 		log.Fatal("Ошибка подключения к базе данных:", err)
 	}
@@ -24,7 +33,7 @@ func main() {
 	}
 
 	// Создаем обработчики
-	handler := handlers.NewHandler(db)
+	handler := handlers.NewHandler(db, []byte(jwtSecret))
 
 	// Публичные маршруты
 	http.HandleFunc("/register", handler.Register)

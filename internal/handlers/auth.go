@@ -20,11 +20,11 @@ type Handler struct {
 	JwtSecret        []byte
 }
 
-func NewHandler(db *sql.DB) *Handler {
+func NewHandler(db *sql.DB, jwtSecret []byte) *Handler {
 	return &Handler{
 		userRepo:         &storage.UserRepository{DB: db},
 		refreshTokenRepo: &storage.RefreshTokenRepository{DB: db},
-		JwtSecret:        []byte("REDACTED_SECRET"), // Лучше вынести в ENV
+		JwtSecret:        jwtSecret,
 	}
 }
 

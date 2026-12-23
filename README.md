@@ -62,3 +62,7 @@
     ```---При логине выдается access_token (JWT) и refresh_token.
     ---access_token нужен для запросов к защищенным маршрутам.
     ---Если access_token истек, AuthMiddleware проверяет refresh_token и автоматически создает новый access_token.```
+
+## Local security configuration
+
+Set `DATABASE_URL` to your PostgreSQL connection URI and `JWT_SECRET` to a new random secret of at least 32 characters in your process environment before running `go run .`. The `.env.example` file lists these names; export the values through your shell or a secrets manager. Do not commit credentials. Rotate any credentials previously used in this repository.
